@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F5EF;
+  --color-cream: #F0EFE6;
+  --color-forest: #224227;
+  --color-forest-deep: #172E1B;
+  --color-botanical: #5F8743;
+  --color-sage: #A6BFC1;
+  --color-sage-mist: #EFF4F2;
+  --color-charcoal: #292D28;
+  --color-beige: #D8CBB6;
+  --color-gold: #C29642;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F5EF;
+    color: #292D28;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F7F5EF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle editorial film grain */
+.grain-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(34, 66, 39, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Glass specular sweep for the bottle */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-float {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F0EFE6;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8C4B4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #224227;
+}
+
+/* Soft studio shadow under bottle */
+.bottle-ground-shadow {
+  background: radial-gradient(ellipse at center, rgba(23, 46, 27, 0.34) 0%, rgba(23, 46, 27, 0.14) 42%, rgba(23, 46, 27, 0) 74%);
+  filter: blur(8px);
+}
